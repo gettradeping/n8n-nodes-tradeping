@@ -1,0 +1,18 @@
+{
+	"node": "n8n-nodes-tradeping.tradeping",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Sales", "Marketing & Content"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/gettradeping/n8n-nodes-tradeping#authentication"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/gettradeping/n8n-nodes-tradeping#readme"
+			}
+		]
+	}
+}

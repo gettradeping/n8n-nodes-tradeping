@@ -1,0 +1,258 @@
+[
+	{
+		"name": "get_account",
+		"title": "Get your account",
+		"description": "Your plan and limits (verified leads, AI rewrites, sends a day), usage so far, targeting profile, mailbox status and the latest lead run. Free.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {},
+			"required": [],
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "Get your account",
+			"readOnlyHint": true,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": false
+		}
+	},
+	{
+		"name": "list_leads",
+		"title": "Get many leads",
+		"description": "Leads in your feed, newest first (up to 200): the buying signal, decision maker, verified email, score and the drafted three-step sequence. Free.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"status": {
+					"type": "string",
+					"enum": ["new", "approved", "skipped", "replied", "sent"],
+					"description": "Only leads with this status"
+				}
+			},
+			"required": [],
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "Get many leads",
+			"readOnlyHint": true,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": false
+		}
+	},
+	{
+		"name": "get_lead",
+		"title": "Get a lead",
+		"description": "One lead with its signal, contact, drafts, status and sequence step. Free.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"leadId": {
+					"type": "string",
+					"pattern": "^[A-Za-z0-9_-]{8,64}$",
+					"description": "Lead ID from Lead \u2192 Get Many or Find New"
+				}
+			},
+			"required": ["leadId"],
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "Get a lead",
+			"readOnlyHint": true,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": false
+		}
+	},
+	{
+		"name": "find_leads",
+		"title": "Find new leads",
+		"description": "Runs today's lead research for your trade and regions, like Find leads in the app. Each verified lead counts toward your plan's allowance. Works for about 35 seconds; if status is still running, run it again to continue.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {},
+			"required": [],
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "Find new leads",
+			"readOnlyHint": false,
+			"destructiveHint": false,
+			"idempotentHint": false,
+			"openWorldHint": true
+		}
+	},
+	{
+		"name": "update_lead",
+		"title": "Update a lead",
+		"description": "Edit a lead's drafted messages or set its status. Mark Sent Manually records a step you sent yourself outside Tradeping. Free.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"leadId": {
+					"type": "string",
+					"pattern": "^[A-Za-z0-9_-]{8,64}$",
+					"description": "Lead ID from Lead \u2192 Get Many or Find New"
+				},
+				"status": {
+					"type": "string",
+					"enum": ["new", "approved", "skipped", "replied"],
+					"description": "New status"
+				},
+				"mark_sent_manually": {
+					"type": "boolean",
+					"description": "Record that you sent the next step yourself"
+				},
+				"drafts": {
+					"type": "object",
+					"additionalProperties": false,
+					"description": "Replace any of the three steps",
+					"properties": {
+						"first": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"subject": {
+									"type": "string"
+								},
+								"body": {
+									"type": "string"
+								}
+							}
+						},
+						"follow1": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"subject": {
+									"type": "string"
+								},
+								"body": {
+									"type": "string"
+								}
+							}
+						},
+						"follow2": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"subject": {
+									"type": "string"
+								},
+								"body": {
+									"type": "string"
+								}
+							}
+						}
+					}
+				}
+			},
+			"required": ["leadId"],
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "Update a lead",
+			"readOnlyHint": false,
+			"destructiveHint": true,
+			"idempotentHint": false,
+			"openWorldHint": false
+		}
+	},
+	{
+		"name": "rewrite_lead",
+		"title": "Rewrite a lead with AI",
+		"description": "Rewrites the lead's three-step sequence with AI for that company, keeping the buying signal up front. Uses one AI rewrite from your plan's allowance.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"leadId": {
+					"type": "string",
+					"pattern": "^[A-Za-z0-9_-]{8,64}$",
+					"description": "Lead ID from Lead \u2192 Get Many or Find New"
+				}
+			},
+			"required": ["leadId"],
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "Rewrite a lead with AI",
+			"readOnlyHint": false,
+			"destructiveHint": true,
+			"idempotentHint": false,
+			"openWorldHint": true
+		}
+	},
+	{
+		"name": "send_lead",
+		"title": "Send the next message",
+		"description": "Sends the lead's next sequence step as a real email from your connected mailbox, with an unsubscribe link. Verified addresses only, block list and opt-outs checked, three days between steps, within your daily send cap. Needs Confirm Send.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"leadId": {
+					"type": "string",
+					"pattern": "^[A-Za-z0-9_-]{8,64}$",
+					"description": "Lead ID from Lead \u2192 Get Many or Find New"
+				},
+				"confirmSend": {
+					"type": "boolean",
+					"enum": [true],
+					"description": "Must be on: the email goes out from your mailbox as soon as this step runs"
+				}
+			},
+			"required": ["leadId", "confirmSend"],
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "Send the next message",
+			"readOnlyHint": false,
+			"destructiveHint": true,
+			"idempotentHint": false,
+			"openWorldHint": true
+		}
+	},
+	{
+		"name": "list_suppressions",
+		"title": "Get the block list",
+		"description": "Addresses Tradeping will never email for your account (unsubscribes and manual blocks). Free.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {},
+			"required": [],
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "Get the block list",
+			"readOnlyHint": true,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": false
+		}
+	},
+	{
+		"name": "add_suppression",
+		"title": "Add to the block list",
+		"description": "Adds one or more email addresses to your block list so they are never emailed from your account. Free.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"emails": {
+					"type": "string",
+					"minLength": 3,
+					"maxLength": 20000,
+					"description": "One or more email addresses, separated by commas or spaces"
+				}
+			},
+			"required": ["emails"],
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "Add to the block list",
+			"readOnlyHint": false,
+			"destructiveHint": false,
+			"idempotentHint": false,
+			"openWorldHint": false
+		}
+	}
+]

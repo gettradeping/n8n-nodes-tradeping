@@ -1,0 +1,46 @@
+{
+	"get_account": {
+		"method": "GET",
+		"path": "/v1/account"
+	},
+	"list_leads": {
+		"method": "GET",
+		"path": "/v1/leads",
+		"pagination": {
+			"kind": "complete",
+			"items": ["result"]
+		}
+	},
+	"get_lead": {
+		"method": "GET",
+		"path": "/v1/leads/:leadId"
+	},
+	"find_leads": {
+		"method": "POST",
+		"path": "/v1/runs"
+	},
+	"update_lead": {
+		"method": "PATCH",
+		"path": "/v1/leads/:leadId"
+	},
+	"rewrite_lead": {
+		"method": "POST",
+		"path": "/v1/leads/:leadId/rewrite"
+	},
+	"send_lead": {
+		"method": "POST",
+		"path": "/v1/leads/:leadId/send"
+	},
+	"list_suppressions": {
+		"method": "GET",
+		"path": "/v1/suppressions",
+		"pagination": {
+			"kind": "complete",
+			"items": ["result"]
+		}
+	},
+	"add_suppression": {
+		"method": "POST",
+		"path": "/v1/suppressions"
+	}
+}
